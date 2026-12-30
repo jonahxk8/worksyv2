@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Token Manager</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <span class="dot" id="dot"></span>
+  <h1>Token Manager</h1>
+  <span class="sub" id="counter">—</span>
+  <div class="spacer"></div>
+  <button class="btn ghost" id="importBtn">Import</button>
+  <button class="btn ghost" id="refreshAll">Refresh all</button>
+  <button class="btn pri" id="queueBtn">Start queue</button>
+</header>
+
+<nav class="livebar">
+  <span class="lbl">Live</span>
+  <button class="btn tiny" id="goOnline">Bring selected online</button>
+  <button class="btn tiny ghost" id="goOffline">Send selected offline</button>
+  <button class="btn tiny ghost" id="rulesBtn">Reaction rules</button>
+  <span class="hint" id="liveStat">—</span>
+</nav>
+
+<section id="importPanel" class="panel hidden">
+  <div class="lbl">Paste lines as email:password:token (one per line)</div>
+  <textarea id="importText" rows="8" placeholder="user@mail.com:password:MTUx..."></textarea>
+  <div class="row">
+    <button class="btn pri" id="importGo">Import</button>
+    <button class="btn ghost" id="importClose">Cancel</button>
+    <span class="hint" id="importMsg"></span>
+  </div>
+</section>
+
+<section id="rulesPanel" class="panel hidden">
+  <div class="lbl">Auto-react rules — online accounts react when a target posts in a channel</div>
+  <div class="row">
+    <input id="rChannel" placeholder="channel id" style="max-width:200px">
+    <input id="rTargets" placeholder="target user ids, comma separated (blank = anyone)" style="max-width:340px">
+    <input id="rEmoji" placeholder="emoji" style="max-width:90px">
+    <input id="rDelay" type="text" placeholder="delay ms" style="max-width:100px">
+    <button class="btn pri tiny" id="rAdd">Add rule</button>
+    <button class="btn ghost tiny" id="rClose">Close</button>
+  </div>
+  <div id="ruleList"></div>
+</section>
+
+<main>
+  <table>
+    <thead>
+      <tr>
+        <th class="cb"><input type="checkbox" id="checkAll"></th>
+        <th class="cb"></th>
+        <th class="cb">Live</th>
+        <th>Username</th>
+        <th>Display name</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty">No accounts yet. Hit Import and paste your token block.</p>
+</main>
+
+<section id="editor" class="editor hidden">
+  <div class="col">
+    <div class="lbl">Avatar</div>
+    <label class="avatarPick" id="avatarPick">
+      <img id="avatarImg" alt="">
+      <span>upload</span>
+      <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/gif" hidden>
+    </label>
+    <button class="btn ghost tiny" id="avatarReset">reset</button>
+  </div>
+  <div class="col">
+    <div class="lbl">Username</div>
+    <input id="fUsername" placeholder="lowercase_handle" autocomplete="off">
+    <div class="hint">2–32 chars, a-z 0-9 . _ · 2 changes/hour</div>
+  </div>
+  <div class="col">
+    <div class="lbl">Display name</div>
+    <input id="fDisplay" placeholder="Display name" autocomplete="off" maxlength="32">
+    <div class="hint">32 chars max · blank clears</div>
+  </div>
+  <div class="col">
+    <div class="lbl">New password</div>
+    <input id="fPassword" type="password" placeholder="optional" autocomplete="new-password">
+    <div class="hint" id="pwHint">changes log the token out</div>
+  </div>
+  <div class="actions">
+    <button class="btn pri" id="applyNext">Apply &amp; next →</button>
+    <button class="btn" id="applyOnly">Apply only</button>
+    <button class="btn ghost" id="skip">Skip</button>
+    <button class="btn ghost" id="closeEditor">Close</button>
+    <span class="hint" id="editMsg"></span>
+  </div>
+
+  <div class="col wide liveblock">
+    <div class="lbl">Live actions — account must be online</div>
+    <div class="row wrap">
+      <button class="btn tiny" id="togOnline">Go online</button>
+      <input id="fInvite" placeholder="discord.gg/invite" style="max-width:220px">
+      <button class="btn tiny" id="joinInvite">Join server</button>
+    </div>
+    <div class="row wrap">
+      <input id="fGuild" placeholder="guild id" style="max-width:160px">
+      <input id="fChannel" placeholder="voice channel id" style="max-width:160px">
+      <button class="btn tiny" id="joinVoice">Join VC</button>
+      <button class="btn tiny ghost" id="leaveVoice">Leave VC</button>
+    </div>
+    <div class="row wrap">
+      <input id="fLink" placeholder="message link" style="max-width:340px">
+      <input id="fEmoji" placeholder="emoji" style="max-width:80px">
+      <button class="btn tiny" id="reactMsg">React</button>
+    </div>
+    <span class="hint" id="liveMsg"></span>
+  </div>
+
+  <div class="col wide">
+    <div class="lbl">Fresh token (only needed after a password change)</div>
+    <input id="fToken" placeholder="paste new token" autocomplete="off">
+    <button class="btn tiny" id="saveToken">Save token</button>
+  </div>
+</section>
+
+<footer>
+  <div class="lbl">Log</div>
+  <div id="logs"></div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
